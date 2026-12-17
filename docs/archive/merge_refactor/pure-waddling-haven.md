@@ -321,7 +321,7 @@ Verify availability before implementation. Fallback: custom Dockerfile with `pip
 
 ## Export for New Repo
 
-After implementation (or before, as a standalone step): copy this plan to `claude_context/plan_merge_refactor.md` in the project directory. This file is self-contained and can be dropped into a new repo's `claude_context/` or `.claude/` directory as implementation context for Claude Code.
+After implementation (or before, as a standalone step): copy this plan to `docs/archive/merge_refactor/plan_merge_refactor.md` in the project directory. This file is self-contained and can be dropped into a new repo's `claude_context/` or `.claude/` directory as implementation context for Claude Code.
 
 ---
 

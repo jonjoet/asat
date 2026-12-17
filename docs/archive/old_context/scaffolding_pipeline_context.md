@@ -48,7 +48,7 @@ The pipeline currently performs these steps, roughly in order:
 
 ### Environment:
 - Running Nextflow with **container support** (Docker/Singularity via biocontainers)
-- Using a local HPC/workstation with a storage path like `/storage/jon/Data_folders_JT/...`
+- Using a local HPC system or workstation
 - Work directory cleanup is a concern; user uses `rm -rf work/ .nextflow/ .nextflow.log*` for full cleanup (or `cleanup = true` in config for automatic cleanup on success, though this disables `-resume`)
 
 ### Container requirements for Nextflow compatibility:

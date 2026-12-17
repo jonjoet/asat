@@ -9,7 +9,7 @@ authorized in this plan-record task; no further user approval of this choice is 
 
 ## 1. Authority, snapshots, and handoff boundary
 
-Work only in `/home/qbk/qbk-code/cc_asat/.worktrees/qbk-polly/parser-v2/feature`,
+Work only in `/path/to/cc_asat`,
 branch `claude/ecstatic-thompson-w5cfoh`, now at reviewed-plan commit
 `d3b4d7861002ea0efbf878c006b48df2660600d2` (product source remains candidate
 `5e8e2447eb4401967a84c8255f5d04afbbc2fdb8`). This dispatch permits editing only
@@ -21,15 +21,12 @@ published history: https://github.com/jonjoet/cc_asat/pull/4 .
 Read-only source authorities inspected:
 
 - cc_asat main `5db41dcf4e0416602af8188ef1d8686bf88200e1`, preserved at
-  `/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-review-20261004T224225Z/cc_asat/main/checkout`.
+  `/path/to/evidence/parser-v2-review-20261004T224225Z/cc_asat/main/checkout`.
   Candidate immediately follows this main; its only change is nextflow.config.
-- cc_gcev main `002b0aa33199058f212de172afe1ae3855ae1049`, preserved at
-  `/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-review-20261004T224225Z/cc_gcev/main/checkout`.
+- cc_gcev main `002b0aa33199058f212de172afe1ae3855ae1049` supplied the resource policy.
   Use this main, not old candidate `9fbe1475191658c265b95f6e4d46e2d36d97b440`,
   as the common resource-policy authority.
-- Required investigation reports:
-  `/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-review-20261004T224225Z/cc_asat/report.md`
-  and `/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-review-20261004T224225Z/cc_gcev/report.md`.
+- Investigation reports for cc_asat and cc_gcev.
   Their source-specific RUN.txt files establish provenance. Their failures describe
   those snapshots, not this unimplemented plan or a future implementation.
 - Applicable workspace/repo instructions, cc_asat README and
@@ -38,7 +35,7 @@ Read-only source authorities inspected:
   `docs/ROADMAP.md` identifies its current scientific/reporting contract.
 
 **Requirement authority, now read in full:**
-`/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-plans-20261004T231148Z/REQUIREMENTS.txt`
+`/path/to/evidence/parser-v2-plans-20261004T231148Z/REQUIREMENTS.txt`
 has SHA256 `e6c47c724a34d8bd68ffb79700fcf33ca4a12c25f0bacde74ab0bc5277e738f0`.
 The previous missing-authority statement is resolved. The record covers all-tier
 caps below floors, shared proportional scaling, command/thread auditing, early
@@ -48,33 +45,30 @@ requirements are addressed by the sections below and the pinned canonical
 contract. The selector approval is now recorded below.
 
 **User approval authority:**
-`/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-build-20261005T013953Z/APPROVAL.txt`.
+`/path/to/evidence/parser-v2-build-20261005T013953Z/APPROVAL.txt`.
 The user approved `main.nf --workflow full` (default) or
 `--workflow annotation_transfer_only`, retained v1 legacy `-entry`, accepted
 the time policy and parallel repository implementation by fresh Astra/high
 implementers. README/examples and useful migration-related documentation cleanup
 are approved scope; broader unrelated cleanup remains outside this task.
 Review 3 at
-`/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-plans-20261004T231148Z/review-3/review.md`
+`/path/to/evidence/parser-v2-plans-20261004T231148Z/review-3/review.md`
 found the prior documents technically clean apart from that then-open choice and
 permits finalization in this owning plan without changing the shared contract.
 
 Review 1 was read in full at
-`/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-plans-20261004T231148Z/review-1/review.md`
+`/path/to/evidence/parser-v2-plans-20261004T231148Z/review-1/review.md`
 (SHA256 `3f961c817bf52195d18f81a580157230a73d19af13410821d49e2b936c06888f`).
 Its synthetic probes are feasibility evidence inspected through that report,
 not tests run by this planner or acceptance of future product changes.
 Review 2 was also read in full at
-`/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-plans-20261004T231148Z/review-2/review.md`.
+`/path/to/evidence/parser-v2-plans-20261004T231148Z/review-2/review.md`.
 This revision addresses C1–C3 and N1–N7 through the completed canonical revision
 and matching local gate corrections. Its runtime probes were not rerun here.
 
 Authorship: dispatch requests `gpt-6-astra / high`. The native session identifies
 Codex/GPT-6 but exposes no independent precise model/effort attestation; no extra
 identity probe was made. Do not present dispatch metadata as native proof.
-Future plan commit requires separate instruction after independent review; its
-model body must truthfully reflect established execution metadata, and its final
-trailer must be `Co-authored-by: omnigent <noreply@omnigent.ai>`.
 
 ## 2. Acceptance contract and selected compatibility policy
 
@@ -162,8 +156,7 @@ The normative [shared contract](2026-10-04-resource-contract.md), ID
 `2a00165b10f57ba9812aac12debb47abb35c2c716b10d48858ad4b3c194ff398`.
 It was read in full and copied byte-for-byte, after verifying and preserving the
 prior reviewed local hash `c1c2f5f76b964b9d43ee062fc41df74e6b7a553e46d6a157d68ccf9006020284`,
-from the parent-supplied immutable artifact:
-`/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-plans-20261004T231148Z/fix-3/cc_gcev-final/resource-contract.md`.
+from the shared cc_gcev resource contract.
 The local durable copy is `docs/plans/2026-10-04-resource-contract.md`; its hash
 and byte comparison match that source. No in-progress sibling artifact was read.
 
@@ -172,8 +165,7 @@ to this owning plan. Section 2 and the explicit approval record supersede that
 historical status; it is not a remaining implementation/runtime block. Preserve
 the contract bytes/hash and future fixture contract_sha256 unchanged.
 
-Cross-repo reconciliation also read the immutable sibling plan
-`/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-plans-20261004T231148Z/fix-3/cc_gcev-final/plan.md`
+Cross-repo reconciliation also read the cc_gcev parser plan
 (SHA256 `00d2a36129477390ee3eb9e7f8595784c187d25074f394bc03984fa65131d35f`)
 and its adjacent report.md. No vector JSON was authored in planning. The sole
 future fixture path in both repos is `tests/integration/resource_vectors.json`;
@@ -226,7 +218,7 @@ replacement config is not a security boundary; -C replacement of the project
 config does not retain this contract. Document --max_* as the supported
 resource interface and thread overrides through task.ext.args as unsupported
 advanced configuration; add no speculative thread-option guards. Mixed mutually
-exclusive engine profiles remain unsupported; engine+test order is covered.
+exclusive engine profiles remain unsupported.
 
 One CPU remains valid, including medium/high. A nominal tier floor is not a
 tool hard minimum. Current Docker CPU settings provide **shares, not a hard
@@ -485,14 +477,14 @@ future commands, not tests executed during planning. Host shell orchestrates
 Docker only; Nextflow, Python assertions and tool commands run in containers.
 No host package installation. Heavy gates in the two repos run serially under
 parent scheduling. Preserve all outputs, including unsuccessful setup attempts.
-The common evidence root `/home/qbk/qbk-code/tmp/cc_gcev` is intentional for both
+The common evidence root `/path/to/evidence` is intentional for both
 repositories. In every later shell, export an absolute CC_GCEV_RUN_BASE under
 that root; the runner must require the export, require --evidence to name that
 same base, and refuse unset/relative/product-worktree-contained destinations.
 
 ```bash
-repo=/home/qbk/qbk-code/cc_asat/.worktrees/qbk-polly/parser-v2/feature
-evidence=/home/qbk/qbk-code/tmp/cc_gcev/cc_asat-parser-v2-build-$(date -u +%Y%m%dT%H%M%SZ)
+repo=/path/to/cc_asat
+evidence=/path/to/evidence/cc_asat-parser-v2-build-$(date -u +%Y%m%dT%H%M%SZ)
 export CC_GCEV_RUN_BASE="$evidence"
 test ! -e "$evidence"
 mkdir "$evidence"
@@ -535,7 +527,7 @@ not set it to the literal string 'unset'. The approved --interface value is
 - static: `nextflow lint <repo>` without formatting; zero errors, warnings recorded.
   Also source audit for all boolean consumers, labels, thread flags and selectors.
 - contract: `nextflow config <repo> -profile <profile> -flat` for standard, docker,
-  conda, singularity, singularity_conda, test, test,docker and docker,test;
+  conda, singularity, and singularity_conda;
   R/P/L/D resource cells exactly as section 7, plus H-YAML/H-CLI batches
   under v1/v2 (four helper startups across the two parsers). Unset uses the
   bounded resource cells and config matrix, not a full parameter cross-product.
@@ -590,7 +582,7 @@ not set it to the literal string 'unset'. The approved --interface value is
   cases below. No strict-parser variant or additional v1 biological matrix.
 
 Approved public route commands; append fixture --assembly/--reference and
---reference_gff, appropriate organism flag, -profile test,docker, --outdir and
+--reference_gff, appropriate organism flag, -profile docker, --outdir and
 -work-dir in the runner. Previews also append -preview -cache false. In actual
 smoke mode append the flags above and omit -preview.
 

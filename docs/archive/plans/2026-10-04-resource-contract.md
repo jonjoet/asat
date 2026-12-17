@@ -442,6 +442,6 @@ The small test launcher and existing NEXTFLOW_BIN seams are the only runner infr
 needed, plus parser selection, absolute paths and provenance. Keep the temporary Nextflow+CLI
 image recipe in evidence; no production container or CI refactor. Mandatory external run-base
 export in every shell; harness/launcher must reject unset, relative, or product-checkout-contained
-bases. No fallback under .worktrees. Existing valid same-snapshot gates can be reused with exact
+bases. No fallback inside a worktree. Existing valid same-snapshot gates can be reused with exact
 artifact references. Heavy gates run serially across repos. Scientific validators and full gate
 commands remain in each implementation plan, not in the shared resource fixture.

@@ -4,13 +4,17 @@ Nextflow DSL2 pipeline for validating and improving microbial de novo assemblies
 
 ## Quick Start
 
+Use Nextflow 26.04.6 or later. The examples use the default v2 parser.
+AGAT preprocessing is off by default because it can drop features and change
+gene coordinates before Liftoff ([issue #8](https://github.com/jonjoet/cc_asat/issues/8)).
+
 For a YAML-driven run, copy [assets/params.example.yaml](assets/params.example.yaml)
 to `params.yaml`, replace the input paths, and use the executable wrapper:
 
 ```bash
 ./run.sh params.yaml                       # Docker by default
 ./run.sh -profile singularity params.yaml   # or -p singularity
-./run.sh -p test,docker params.yaml -resume
+./run.sh -p docker params.yaml -resume
 NEXTFLOW="/path/to/nextflow" ./run.sh params.yaml
 ./run.sh params.yaml --workflow annotation_transfer_only -resume
 ```
@@ -113,7 +117,7 @@ Once the final assembly is produced, **annotation transfer** runs if `--referenc
 
 For each input GFF (reference, and optionally vendor):
 
-1. **AGAT GFF fix** (optional, per input) — Standardises the GFF so downstream tools behave predictably. Controlled by `--fix_reference_gff` and `--fix_vendor_gff` (both default `true`).
+1. **AGAT GFF fix** (optional, per input) — For inputs that need preprocessing, set `--fix_reference_gff true` or `--fix_vendor_gff true`. Both default to `false`.
 2. **Megagene Filter** — Removes artifactual mega-genes (common AGAT artifact).
 3. **Liftoff** — Lifts annotations onto the final assembly, including genes and non-gene features (LTRs, transposable elements, repeats, etc. — see `--liftoff_feature_types`). The reference is lifted twice by default: once without `-copies` (primary, iterative-safe) and once with `-copies` (copy detection). Vendor is lifted once.
 4. **Name Fix** (optional) — Replaces generic feature names with informative alternatives.
@@ -125,6 +129,15 @@ The dual Liftoff approach produces two merged GFFs when vendor annotations are p
 - **Iterative merge** (`*_merged_iterative.gff3`) — Uses the primary (no copies) Liftoff output. Clean IDs, safe as reference input for subsequent pipeline runs.
 
 A **copy report** (`*_copy_report.txt`) lists features detected as extra copies.
+
+See the [design notes](docs/) for the rationale behind the two Liftoff runs and iterative merging.
+
+## Limitations
+
+Both workflows reorient bacterial assemblies by default without checking that
+they are closed. This can turn unresolved ends into an unsupported gapless join.
+Use `--reorient_assembly false` if closure is uncertain
+([issue #7](https://github.com/jonjoet/cc_asat/issues/7)).
 
 ## Parameters
 
@@ -160,8 +173,8 @@ A **copy report** (`*_copy_report.txt`) lists features detected as extra copies.
 |---|---|---|
 | `--skip_annotation_transfer` | `false` | Skip annotation transfer even when `--reference_gff` provided |
 | `--skip_merge` | `false` | Run Liftoff but skip merging (debug mode) |
-| `--fix_reference_gff` | `true` | Run AGAT on reference GFF before use |
-| `--fix_vendor_gff` | `true` | Run AGAT on vendor GFF before use |
+| `--fix_reference_gff` | `false` | Run AGAT on reference GFF before use |
+| `--fix_vendor_gff` | `false` | Run AGAT on vendor GFF before use |
 | `--fix_generic_names` | `true` | Replace generic Name attributes post-Liftoff |
 | `--megagene_gene_threshold` | `5` | Gene overlapping more than this many others is removed |
 | `--max_gene_length_bp` | — | Absolute max gene length in bp (null or zero disables the limit) |
@@ -210,7 +223,7 @@ Feature types follow the [Sequence Ontology](http://www.sequenceontology.org/bro
 ```
 results/
   annotation_transfer/
-    agat/                                # AGAT-fixed GFFs
+    agat/                                # Only if AGAT preprocessing is enabled
     megagene_filter/
       reference/
       vendor/                            # if --vendor_gff
@@ -265,7 +278,6 @@ Features are tagged with `annotation_source=merged|reference|vendor` and, for me
 | `singularity` | Singularity only |
 | `singularity_conda` | Singularity + Conda fallback (HPC) |
 | `conda` | Conda only |
-| `test` | Test defaults |
 
 ## Requirements
 
@@ -276,9 +288,8 @@ Features are tagged with `annotation_source=merged|reference|vendor` and, for me
 ## Parser migration and parameter files
 
 Nextflow 26.04.6 with parser v2 is the primary supported path, either with
-`NXF_SYNTAX_PARSER=v2` or with that variable unset. V1 is a focused compatibility
-fallback; later Nextflow releases should be checked with the parser/resource gates
-before deployment. Version 26.04.5 is below the enforced floor on both parsers.
+`NXF_SYNTAX_PARSER=v2` or with that variable unset. V1 is a compatibility
+fallback. Version 26.04.5 is below the enforced floor on both parsers.
 
 Replace old `-entry ANNOTATION_TRANSFER_ONLY` commands with
 `--workflow annotation_transfer_only`. Values are exact and case-sensitive;
@@ -351,8 +362,7 @@ failures. Native resource limits also clamp larger `withName` requests; replacin
 `resourceLimits`, replacing the entire project config with `-C`, or overriding
 tool thread flags through `task.ext.args` is outside this supported interface.
 
-See [tests/README.md](tests/README.md) for Docker-only reproduction, parser matrices,
-preserved evidence, and the distinction between previews and actual tool runs.
+The [PR #4 verification harness](docs/archive/pr4-verification/README.md) is archived.
 
 ## Scaffold names and unplaced evidence
 
@@ -413,7 +423,3 @@ undetectably; matching filenames alone do not establish provenance, so the pipel
 wires both mandatory files directly from one task. Duplicate upstream object
 names can still make RagTag fail. Synthetic all-unplaced helper cases do not
 prove the upstream CLI succeeds when all placements fail.
-
-Historical design context: [fix plan](claude_context/2026-06-12-scaffolding-unplaced-fix-plan.md)
-and [brief](claude_context/cc_asat-scaffolding-unplaced-fix-brief.md).
-The placement rule in these historical documents is superseded by mandatory same-task confidence query-ID membership.

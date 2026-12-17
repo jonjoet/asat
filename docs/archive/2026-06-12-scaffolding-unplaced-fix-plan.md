@@ -145,7 +145,7 @@ if __name__ == "__main__":
 
 Run:
 ```bash
-docker run --rm -v /mnt/internal_hdd/claude_code/cc_asat/bin:/scripts \
+docker run --rm -v /path/to/cc_asat/bin:/scripts \
   python:3.12 python3 /scripts/rename_ragtag_scaffolds.py --self-test
 ```
 Expected: exit 0, stderr `rename_ragtag_scaffolds self-test passed`.
@@ -210,7 +210,7 @@ process RENAME_RAGTAG_SCAFFOLDS {
 
 Run:
 ```bash
-/mnt/internal_hdd/claude_code/nextflow config /mnt/internal_hdd/claude_code/cc_asat -profile docker > /dev/null && echo CONFIG_OK
+nextflow config /path/to/cc_asat -profile docker > /dev/null && echo CONFIG_OK
 ```
 Expected: `CONFIG_OK` (no Groovy parse error).
 
@@ -366,7 +366,7 @@ if __name__ == "__main__":
 
 Run:
 ```bash
-docker run --rm -v /mnt/internal_hdd/claude_code/cc_asat/bin:/scripts \
+docker run --rm -v /path/to/cc_asat/bin:/scripts \
   python:3.12 python3 /scripts/classify_unplaced_contigs.py --self-test
 ```
 Expected: exit 0, stderr `classify_unplaced_contigs self-test passed`.
@@ -374,16 +374,16 @@ Expected: exit 0, stderr `classify_unplaced_contigs self-test passed`.
 - [ ] **Step 3: Sanity-check against a hand-written AGP**
 
 ```bash
-mkdir -p /mnt/internal_hdd/claude_code/tmp/agp_test
-printf 'chrI_RagTag\t1\t1000\t1\tW\tctgA\t1\t1000\t+\n' >  /mnt/internal_hdd/claude_code/tmp/agp_test/t.agp
-printf 'chrI_RagTag\t1001\t1100\t2\tN\t100\tscaffold\tyes\talign_genus\n' >> /mnt/internal_hdd/claude_code/tmp/agp_test/t.agp
-printf 'chrI_RagTag\t1101\t2000\t3\tW\tctgB\t1\t900\t+\n' >> /mnt/internal_hdd/claude_code/tmp/agp_test/t.agp
-printf 'chrM_RagTag\t1\t500\t1\tW\tctgMito\t1\t500\t+\n' >> /mnt/internal_hdd/claude_code/tmp/agp_test/t.agp
-printf '2micron_plasmid_RagTag\t1\t6300\t1\tW\t2micron_plasmid\t1\t6300\t+\n' >> /mnt/internal_hdd/claude_code/tmp/agp_test/t.agp
-docker run --rm -v /mnt/internal_hdd/claude_code/cc_asat/bin:/scripts \
-  -v /mnt/internal_hdd/claude_code/tmp/agp_test:/data python:3.12 \
+mkdir -p /path/to/evidence/agp_test
+printf 'chrI_RagTag\t1\t1000\t1\tW\tctgA\t1\t1000\t+\n' >  /path/to/evidence/agp_test/t.agp
+printf 'chrI_RagTag\t1001\t1100\t2\tN\t100\tscaffold\tyes\talign_genus\n' >> /path/to/evidence/agp_test/t.agp
+printf 'chrI_RagTag\t1101\t2000\t3\tW\tctgB\t1\t900\t+\n' >> /path/to/evidence/agp_test/t.agp
+printf 'chrM_RagTag\t1\t500\t1\tW\tctgMito\t1\t500\t+\n' >> /path/to/evidence/agp_test/t.agp
+printf '2micron_plasmid_RagTag\t1\t6300\t1\tW\t2micron_plasmid\t1\t6300\t+\n' >> /path/to/evidence/agp_test/t.agp
+docker run --rm -v /path/to/cc_asat/bin:/scripts \
+  -v /path/to/evidence/agp_test:/data python:3.12 \
   python3 /scripts/classify_unplaced_contigs.py --agp /data/t.agp --output /data/out.tsv
-cat /mnt/internal_hdd/claude_code/tmp/agp_test/out.tsv
+cat /path/to/evidence/agp_test/out.tsv
 ```
 Expected stdout: a TSV header plus exactly one data row — `2micron_plasmid	2micron_plasmid_RagTag	6300`.
 
@@ -563,7 +563,7 @@ to:
 
 Run:
 ```bash
-/mnt/internal_hdd/claude_code/nextflow config /mnt/internal_hdd/claude_code/cc_asat -profile docker > /dev/null && echo CONFIG_OK
+nextflow config /path/to/cc_asat -profile docker > /dev/null && echo CONFIG_OK
 ```
 Expected: `CONFIG_OK`. (Full graph validation happens in Task 8's pipeline run.)
 
@@ -626,7 +626,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 - [ ] **Step 1: Re-run both self-tests together**
 
 ```bash
-docker run --rm -v /mnt/internal_hdd/claude_code/cc_asat/bin:/scripts python:3.12 \
+docker run --rm -v /path/to/cc_asat/bin:/scripts python:3.12 \
   sh -c 'python3 /scripts/rename_ragtag_scaffolds.py --self-test && python3 /scripts/classify_unplaced_contigs.py --self-test'
 ```
 Expected: both `... self-test passed` lines, exit 0.
@@ -635,10 +635,10 @@ Expected: both `... self-test passed` lines, exit 0.
 
 Use an existing small test dataset (assembly with a plasmid contig that is NOT in the reference). From the repo root:
 ```bash
-/mnt/internal_hdd/claude_code/nextflow run main.nf -profile docker \
+nextflow run main.nf -profile docker \
   --assembly <asm.fasta> --reference <ref.fasta> \
   --organism_type bacterial --sample_name testbac \
-  --outdir /mnt/internal_hdd/claude_code/tmp/asat_verify -resume
+  --outdir /path/to/evidence/asat_verify -resume
 ```
 Expected: pipeline completes; no error referencing `ragtag.scaffold.unplaced.fasta`.
 
@@ -647,7 +647,7 @@ Expected: pipeline completes; no error referencing `ragtag.scaffold.unplaced.fas
 - [ ] **Step 3: Confirm the three acceptance checks on the run outputs**
 
 ```bash
-OUT=/mnt/internal_hdd/claude_code/tmp/asat_verify
+OUT=/path/to/evidence/asat_verify
 # (i) plasmid is listed as unplaced
 cat $OUT/scaffold/testbac_unplaced_contigs.tsv
 # (ii) plasmid is still present in the final FASTA, correctly named (not mangled)
@@ -660,7 +660,7 @@ Expected: (i) the plasmid contig appears as a row; (ii) its header is `testbac_<
 - [ ] **Step 4: Confirm DNAAPLER processed the plasmid**
 
 ```bash
-ls /mnt/internal_hdd/claude_code/tmp/asat_verify/dnaapler/
+ls /path/to/evidence/asat_verify/dnaapler/
 ```
 Expected: dnaapler output exists (default-on for `bacterial`), i.e. the unplaced plasmid was not routed around reorientation.
 
