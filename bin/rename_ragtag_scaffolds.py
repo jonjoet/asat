@@ -6,7 +6,7 @@ original contig name after removing one scaffold-added terminal _RagTag suffix.
 
 Optional --chr-pattern <regex>: a regex with one capture group. On match, the
 header becomes "<sample_id>_<captured>" (used to swap a reference strain prefix
-for the new strain id while keeping the chromosome label, e.g. LEXst001_ChrI ->
+for the new strain id while keeping the chromosome label, e.g. strain01_ChrI ->
 S_ChrI). On no match, falls back to the non-destructive prefix behaviour, so
 unplaced contigs / plasmids keep their full names.
 """
@@ -82,11 +82,11 @@ def _self_test():
     assert rename_header(">2micron_plasmid", "S") == ">S_2micron_plasmid"
     assert rename_header(">contig_3_RagTag", "S") == ">S_contig_3"
     assert rename_header(">S_contig_3", "S") == ">S_contig_3"            # idempotent
-    assert rename_header(">LEXst001_ChrI", "S") == ">S_LEXst001_ChrI"    # preserved
+    assert rename_header(">strain01_ChrI", "S") == ">S_strain01_ChrI"    # preserved
     # pattern mode: swap strain prefix, keep chromosome label
     pat = r"_(Chr[IVXLCDM]+)$"
-    assert rename_header(">LEXst001_ChrI", "S", pat) == ">S_ChrI"
-    assert rename_header(">LEXst001_ChrI_RagTag", "S", pat) == ">S_ChrI"
+    assert rename_header(">strain01_ChrI", "S", pat) == ">S_ChrI"
+    assert rename_header(">strain01_ChrI_RagTag", "S", pat) == ">S_ChrI"
     assert rename_header(">S_ChrI", "S", pat) == ">S_ChrI"              # idempotent
     assert rename_header(">2micron_plasmid", "S", pat) == ">S_2micron_plasmid"  # no match -> fallback
     assert rename_header(">contig_7_RagTag_RagTag", "S") == ">S_contig_7_RagTag"

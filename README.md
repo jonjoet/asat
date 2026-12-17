@@ -360,7 +360,7 @@ Renaming uses the first whitespace-delimited FASTA ID. It removes one terminal
 scaffold-added `_RagTag`, applies the pattern if it matches, then otherwise adds
 `{sample}_` only if missing. Internal underscores and correction suffixes remain.
 For sample `S`, `contig_3` becomes `S_contig_3`, `2micron_plasmid` becomes
-`S_2micron_plasmid`, and `LEXst001_ChrI` becomes `S_LEXst001_ChrI` by default.
+`S_2micron_plasmid`, and `strain01_ChrI` becomes `S_strain01_ChrI` by default.
 With the Roman pattern, sample `S288C` and `S288C_R64_ChrI` produce `S288C_ChrI`.
 Original `contig_7_RagTag` becomes RagTag output `contig_7_RagTag_RagTag`, then
 `S_contig_7_RagTag` successfully when unique. This is a single rename of scaffold

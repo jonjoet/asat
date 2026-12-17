@@ -98,9 +98,9 @@ def checks(repo, evidence):
     def rename(case, text, expected=None, pattern=None, error=None, alias=None):
         cases.append(dict(id=case, helper='rename', text=text, expected=expected, pattern=pattern, error=error, alias=alias))
     sequence = 'ACGT\nNNAC\n'
-    names = ['contig_3', '2micron_plasmid', 'LEXst001_ChrI', 'NZ_CP012345.1', 'contig_7_RagTag_RagTag', 'S_already']
+    names = ['contig_3', '2micron_plasmid', 'strain01_ChrI', 'NZ_CP012345.1', 'contig_7_RagTag_RagTag', 'S_already']
     rename('DEFAULT', ''.join('>' + n + ' description\n' + sequence for n in names),
-           ['S_contig_3', 'S_2micron_plasmid', 'S_LEXst001_ChrI', 'S_NZ_CP012345.1', 'S_contig_7_RagTag', 'S_already'])
+           ['S_contig_3', 'S_2micron_plasmid', 'S_strain01_ChrI', 'S_NZ_CP012345.1', 'S_contig_7_RagTag', 'S_already'])
     rename('ROMAN', '>strain_ChrI_RagTag\nACGT\n>S_ChrII\nTGCA\n>plasmid\nAAAA\n', ['S_ChrI','S_ChrII','S_plasmid'], r'_(Chr[IVXLCDM]+)$')
     rename('BACTERIAL', '>strain_Chr\nACGT\n>strain_Chr2\nTGCA\n', ['S_Chr','S_Chr2'], r'_(Chr[0-9IVXLCDM]*)$')
     rename('SOURCE-ORDER', '>S288C_R64_ChrI\nACGT\n', ['S288C_ChrI'], r'_(Chr[IVXLCDM]+)$')

@@ -4,7 +4,7 @@
 
 **Goal:** Fix how `cc_asat` handles RagTag-unplaced contigs (the path plasmids take): replace the dead unplaced-output plumbing with a real read-only QC artifact, and stop the header renamer from mangling contig identity.
 
-**Architecture:** Two coordinated fixes in the scaffolding subworkflow. (A) A new stdlib Python script reads `ragtag.scaffold.agp` (read-only — never writes it) and emits a TSV listing every unplaced contig, classified by AGP structure with an optional `.fai` cross-check; the dead `emit: unplaced` / `NO_FILE` sentinel path is removed. (B) `rename_ragtag_scaffolds.py` switches from a destructive "strip first underscore" rule to non-destructive prefix-if-missing by default, with an optional `--chr-pattern` regex for strain substitution on placed scaffolds (e.g. `LEXst001_ChrI → S_ChrI`). Unplaced contigs stay in the single main FASTA (confirmed design decision) and remain visible via the new artifact.
+**Architecture:** Two coordinated fixes in the scaffolding subworkflow. (A) A new stdlib Python script reads `ragtag.scaffold.agp` (read-only — never writes it) and emits a TSV listing every unplaced contig, classified by AGP structure with an optional `.fai` cross-check; the dead `emit: unplaced` / `NO_FILE` sentinel path is removed. (B) `rename_ragtag_scaffolds.py` switches from a destructive "strip first underscore" rule to non-destructive prefix-if-missing by default, with an optional `--chr-pattern` regex for strain substitution on placed scaffolds (e.g. `strain01_ChrI → S_ChrI`). Unplaced contigs stay in the single main FASTA (confirmed design decision) and remain visible via the new artifact.
 
 **Tech Stack:** Nextflow DSL2, Python 3 (stdlib only, `python:3.12` container), RagTag 2.1.0 (`-u`, no `-C`). No test framework — verification uses inline `--self-test` assertions run in Docker, plus a Nextflow `-resume` run.
 
@@ -58,7 +58,7 @@ original contig name verbatim (non-destructive, idempotent on re-runs).
 
 Optional --chr-pattern <regex>: a regex with one capture group. On match, the
 header becomes "<sample_id>_<captured>" (used to swap a reference strain prefix
-for the new strain id while keeping the chromosome label, e.g. LEXst001_ChrI ->
+for the new strain id while keeping the chromosome label, e.g. strain01_ChrI ->
 S_ChrI). On no match, falls back to the non-destructive prefix behaviour, so
 unplaced contigs / plasmids keep their full names.
 """
@@ -99,11 +99,11 @@ def _self_test():
     assert rename_header(">2micron_plasmid", "S") == ">S_2micron_plasmid"
     assert rename_header(">contig_3_RagTag", "S") == ">S_contig_3"
     assert rename_header(">S_contig_3", "S") == ">S_contig_3"            # idempotent
-    assert rename_header(">LEXst001_ChrI", "S") == ">S_LEXst001_ChrI"    # preserved
+    assert rename_header(">strain01_ChrI", "S") == ">S_strain01_ChrI"    # preserved
     # pattern mode: swap strain prefix, keep chromosome label
     pat = r"_(Chr[IVXLCDM]+)$"
-    assert rename_header(">LEXst001_ChrI", "S", pat) == ">S_ChrI"
-    assert rename_header(">LEXst001_ChrI_RagTag", "S", pat) == ">S_ChrI"
+    assert rename_header(">strain01_ChrI", "S", pat) == ">S_ChrI"
+    assert rename_header(">strain01_ChrI_RagTag", "S", pat) == ">S_ChrI"
     assert rename_header(">S_ChrI", "S", pat) == ">S_ChrI"              # idempotent
     assert rename_header(">2micron_plasmid", "S", pat) == ">S_2micron_plasmid"  # no match -> fallback
 
@@ -596,7 +596,7 @@ In `README.md`, under **### Assembly processing**, change the RagTag Scaffold bu
 In the **### Scaffolding Controls** table, add a row after the `--reorient_assembly` row (currently line 129):
 
 ```markdown
-| `--scaffold_rename_pattern` | `null` | Optional regex with one capture group to substitute a reference strain prefix on placed scaffolds, keeping the chromosome label (e.g. `'_(Chr[IVXLCDM]+)$'` turns `LEXst001_ChrI` into `{sample}_ChrI`). Unmatched names (plasmids/unplaced contigs) keep their full name with the sample prefix. |
+| `--scaffold_rename_pattern` | `null` | Optional regex with one capture group to substitute a reference strain prefix on placed scaffolds, keeping the chromosome label (e.g. `'_(Chr[IVXLCDM]+)$'` turns `strain01_ChrI` into `{sample}_ChrI`). Unmatched names (plasmids/unplaced contigs) keep their full name with the sample prefix. |
 ```
 
 - [ ] **Step 3: Document the new output file**

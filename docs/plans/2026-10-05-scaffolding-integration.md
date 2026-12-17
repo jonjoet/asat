@@ -88,7 +88,7 @@ Naming contract: first whitespace-delimited FASTA sequence ID remains the identi
 (description stripping is existing behavior). Remove the one RagTag-added terminal
 `_RagTag`, preserve internal underscores, prefix `<sample>_` once. Default examples:
 `contig_3 → S_contig_3`, `2micron_plasmid → S_2micron_plasmid`,
-`LEXst001_ChrI → S_LEXst001_ChrI`. Optional Python search regex with exactly one
+`strain01_ChrI → S_strain01_ChrI`. Optional Python search regex with exactly one
 group produces `<sample>_<group1>`; examples `_(Chr[IVXLCDM]+)$` and
 `_(Chr[0-9IVXLCDM]*)$` retain the source's Roman/bacterial behavior. Preserve source
 order: suffix removal, pattern substitution on match, otherwise prefix-if-missing.
