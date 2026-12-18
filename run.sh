@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Thin convenience wrapper around `nextflow run main.nf` for cc_asat.
+# Thin convenience wrapper around `nextflow run main.nf` for asat.
 # Usage: ./run.sh [-profile <profiles> | -p <profiles>] <params.yaml> [extra Nextflow args...]
 # Workflow selection stays in the YAML (full or annotation_transfer_only).
 # NEXTFLOW may name a launcher executable; otherwise use nextflow on PATH.

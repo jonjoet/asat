@@ -1,6 +1,6 @@
 # Usage reference
 
-Detailed reference for cc_asat. The [README](../README.md) covers running the pipeline, its steps, and its outputs.
+Detailed reference for asat. The [README](../README.md) covers running the pipeline, its steps, and its outputs.
 
 ## run.sh wrapper
 
@@ -12,7 +12,7 @@ Set `workflow: full` or `workflow: annotation_transfer_only` in the YAML; omissi
 uses the pipeline's `full` default. The wrapper does not override this selection;
 an explicit trailing `--workflow` can override it.
 
-You can invoke `/path/to/cc_asat/run.sh params.yaml` from another directory. The
+You can invoke `/path/to/asat/run.sh params.yaml` from another directory. The
 wrapper finds `main.nf` beside itself and keeps your working directory, preserving
 relative YAML/input paths and the location of Nextflow work/results directories.
 Missing arguments, missing profile values, and unreadable parameter files fail
@@ -175,7 +175,7 @@ All requests, including floors, are clamped to the effective maxima. Memory is
 truncated to whole MiB before proportional division, matching the shared policy;
 Nextflow GB/MB units are binary. For caps 8 CPUs / 7 GB / 12h, low requests
 2 CPUs / 1792 MB / 3h and medium requests 4 CPUs / 3584 MB / 6h.
-This replaces cc_asat's older fixed low/medium requests and fixed high walltime.
+This replaces asat's older fixed low/medium requests and fixed high walltime.
 
 Omitted CPU and memory maxima use launcher detection minus two CPUs/two whole
 GiB, with a minimum of one CPU/one GiB. Memory uses Linux MemTotal, falling back
