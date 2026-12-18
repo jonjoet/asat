@@ -21,7 +21,7 @@ checks closure first ([issue #7](https://github.com/jonjoet/cc_asat/issues/7)).
 ## Conventions
 
 - Define parameters in `nextflow.config` with underscore names. Keep the
-  example YAML and README in sync. Normalize Booleans in `utils/params.nf`
+  example YAML and the parameter tables in `docs/usage.md` in sync. Normalize Booleans in `utils/params.nf`
   and use the resulting `options` map in both workflows.
 - Keep one process per module under `modules/local/`. Use uppercase process
   names and `include { X as X_VARIANT }` for aliases. Compose processes in
