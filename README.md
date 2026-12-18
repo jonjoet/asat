@@ -1,4 +1,4 @@
-# cc_asat — Assembly Scaffolding and Annotation Transfer
+# asat — Assembly Scaffolding and Annotation Transfer
 
 Nextflow pipeline that scaffolds microbial de novo assemblies against a reference genome, closes gaps, transfers annotations with identity-based merging, and runs QC. Supports fungal and bacterial genomes.
 
@@ -166,10 +166,10 @@ Features are tagged with `annotation_source=merged|reference|vendor` and, for me
 - Both workflows reorient bacterial assemblies by default without checking that
   they are closed. This can turn unresolved ends into an unsupported gapless join.
   Use `--reorient_assembly false` if closure is uncertain
-  ([issue #7](https://github.com/jonjoet/cc_asat/issues/7)).
+  ([issue #7](https://github.com/jonjoet/asat/issues/7)).
 - AGAT preprocessing is off by default because it can drop features and change
   gene coordinates before Liftoff
-  ([issue #8](https://github.com/jonjoet/cc_asat/issues/8)). Turn it on per input
+  ([issue #8](https://github.com/jonjoet/asat/issues/8)). Turn it on per input
   with `--fix_reference_gff true` or `--fix_vendor_gff true`.
 
 ## More documentation

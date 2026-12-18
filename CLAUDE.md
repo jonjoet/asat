@@ -1,4 +1,4 @@
-# cc_asat — Assembly Scaffolding and Annotation Transfer
+# asat — Assembly Scaffolding and Annotation Transfer
 
 This Nextflow DSL2 pipeline works with fungal and bacterial assemblies. Use
 Nextflow 26.04.6 or later with parser v2. Leave `NXF_SYNTAX_PARSER` unset or
@@ -16,7 +16,7 @@ set it to `v2`.
   route works only with parser v1.
 
 Both workflows default to reorientation for bacterial assemblies. Neither
-checks closure first ([issue #7](https://github.com/jonjoet/cc_asat/issues/7)).
+checks closure first ([issue #7](https://github.com/jonjoet/asat/issues/7)).
 
 ## Conventions
 
@@ -35,7 +35,7 @@ checks closure first ([issue #7](https://github.com/jonjoet/cc_asat/issues/7)).
 
 AGAT preprocessing is opt-in for each GFF. Both `fix_reference_gff` and
 `fix_vendor_gff` default to false because AGAT can drop features or change
-coordinates ([issue #8](https://github.com/jonjoet/cc_asat/issues/8)).
+coordinates ([issue #8](https://github.com/jonjoet/asat/issues/8)).
 
 `subworkflows/local/annotation_transfer.nf` filters megagenes before Liftoff.
 The primary reference lift omits `-copies`. With `liftoff_copies` enabled,

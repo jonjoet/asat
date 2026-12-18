@@ -19,7 +19,7 @@ skip_merge: false
 liftoff_copies: false
 merge_novel_only: false
 fix_generic_names: true
-# Enable AGAT only for inputs that need it. See https://github.com/jonjoet/cc_asat/issues/8
+# Enable AGAT only for inputs that need it. See https://github.com/jonjoet/asat/issues/8
 fix_reference_gff: false
 fix_vendor_gff: false
 # null = bacterial true, fungal/absent organism false; explicit false always wins.
