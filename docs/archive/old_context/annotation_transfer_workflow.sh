@@ -22,7 +22,7 @@ set -euo pipefail
 SCAFFOLDED=$1       # RagTag scaffolded assembly FASTA
 REFERENCE=$2        # Reference genome FASTA (e.g., S288C)
 REF_GFF=$3          # Reference annotation GFF3 (e.g., from SGD)
-VENDOR_GFF=$4       # Vendor annotation GFF (Plasmidsaurus, contig coordinates)
+VENDOR_GFF=$4       # Vendor annotation GFF (contig coordinates)
 AGP=$5              # RagTag scaffold AGP file
 OUTDIR=$6
 

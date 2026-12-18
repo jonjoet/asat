@@ -19,8 +19,9 @@ skip_merge: false
 liftoff_copies: false
 merge_novel_only: false
 fix_generic_names: true
-fix_reference_gff: true
-fix_vendor_gff: true
+# Enable AGAT only for inputs that need it. See https://github.com/jonjoet/cc_asat/issues/8
+fix_reference_gff: false
+fix_vendor_gff: false
 # null = bacterial true, fungal/absent organism false; explicit false always wins.
 reorient_assembly: null
 # null and zero both omit the length-limit argument.

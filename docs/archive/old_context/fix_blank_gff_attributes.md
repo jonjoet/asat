@@ -4,21 +4,8 @@
 
 AUGUSTUS outputs GFF with two patterns of blank attributes:
 
-**Pattern A** — gene line blank, transcripts have real attributes:
-```
-contig_24  AUGUSTUS  gene        3031   5440   0.54  -  .
-contig_24  AUGUSTUS  transcript  3031   5440   0.54  -  .  ID=g1846.t1;Parent=g1846;Name=YL067_YEAST
-contig_24  AUGUSTUS  stop_codon  3031   3033   .     -  0
-contig_24  AUGUSTUS  CDS         3034   4575   0.94  -  0
-```
-
-**Pattern B** — gene AND transcript both blank:
-```
-contig_24  AUGUSTUS  gene        270130  270360  0.73  +  .
-contig_24  AUGUSTUS  transcript  270130  270360  0.73  +  .
-contig_24  AUGUSTUS  CDS         270130  270357  0.73  +  0
-contig_24  AUGUSTUS  stop_codon  270358  270360  .     +  0
-```
+- **Pattern A** — The gene has blank attributes, but the transcript has attributes.
+- **Pattern B** — Both the gene and the transcript have blank attributes.
 
 AGAT's `agat_convert_sp_gxf2gxf.pl` uses a 3-tier parsing strategy:
 1. **Parent/child** — uses `ID`/`Parent`

@@ -2,7 +2,7 @@
 
 ## Context
 
-The pipeline merges reference and vendor (Plasmidsaurus) GFF3 annotations onto a scaffolded assembly. Currently, the merge always gives reference priority, produces minimal summary info, and doesn't publish AGAT-cleaned intermediate GFFs. Four enhancements are needed:
+The pipeline merges reference and vendor GFF3 annotations onto a scaffolded assembly. Currently, the merge always gives reference priority, produces minimal summary info, and doesn't publish AGAT-cleaned intermediate GFFs. Four enhancements are needed:
 
 1. Produce **both** merge directions (ref-priority + vendor-priority), with a param to select the "primary"
 2. **Publish AGAT-cleaned GFFs** alongside their downstream Liftoff outputs

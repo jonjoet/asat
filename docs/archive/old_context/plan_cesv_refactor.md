@@ -77,8 +77,8 @@ Edits:
 ### New params (add to `nextflow.config`)
 
 ```groovy
-fix_reference_gff = true   // run AGAT fix on reference_gff before use
-fix_vendor_gff    = true   // run AGAT fix on vendor_gff before use
+fix_reference_gff = false   // run AGAT fix on reference_gff before use
+fix_vendor_gff    = false   // run AGAT fix on vendor_gff before use
 ```
 
 ### New module: `modules/local/agat/fix_gff/main.nf`
@@ -141,7 +141,7 @@ Then substitute `ch_reference_gff_fixed` / `ch_vendor_gff_fixed` everywhere
 
 ### Note on `annotation_transfer_only.nf`
 
-This entry point should mirror the main workflow: both GFF fix flags default `true`, both skippable independently via `--fix_reference_gff false` / `--fix_vendor_gff false`. The wiring is identical to the main workflow — no special-casing needed.
+This entry point should mirror the main workflow: both GFF fix flags default to `false`. Enable them independently with `--fix_reference_gff true` or `--fix_vendor_gff true`. The wiring is identical to the main workflow — no special-casing needed.
 
 ---
 

@@ -14,7 +14,7 @@ done
 [[ "$repo" = /* && "$evidence" = /* && "$evidence" = "$CC_GCEV_RUN_BASE" ]] || exit 2
 repo=$(realpath "$repo")
 evidence=$(realpath -m "$evidence")
-[[ "$evidence" = "$CC_GCEV_RUN_BASE" && ( "$evidence" = /home/qbk/qbk-code/tmp/cc_gcev/* || "$evidence" = /home/qbk/qbk-code/tmp/cc_asat/* ) ]] || exit 2
+[[ "$evidence" = "$CC_GCEV_RUN_BASE" && "$evidence" = /path/to/evidence/* ]] || exit 2
 case "$evidence/" in "$repo/"*) echo 'Evidence must be outside the checkout' >&2; exit 2;; esac
 [[ "$interface" = selector && "$parser" =~ ^(v1|v2|unset)$ && "$engine" =~ ^26.04.[56]$ ]] || exit 2
 [[ "$mode" =~ ^(static|contract|fractions|unsupported|entry-parameters|previews|legacy-entry|tools|docker-rename|annotation-smoke|integration-resources|scaffolding-preview|scaffolding-modules|scaffolding-smoke)$ ]] || exit 2

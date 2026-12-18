@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 FLAGS = {
     "run_correct": False, "fill_gaps_from_ref": False, "skip_annotation_transfer": False,
     "skip_merge": False, "liftoff_copies": True, "fix_generic_names": True,
-    "fix_reference_gff": True, "fix_vendor_gff": True, "merge_novel_only": False,
+    "fix_reference_gff": False, "fix_vendor_gff": False, "merge_novel_only": False,
     "reorient_assembly": None,
 }
 TIERS = ("single", "low", "medium", "high", "unlabelled")
@@ -80,7 +80,7 @@ class Driver:
         elif mode == "fractions":
             self.fractions()
         elif mode == "contract":
-            for profile in ("standard", "docker", "conda", "singularity", "singularity_conda", "test", "test,docker", "docker,test"):
+            for profile in ("standard", "docker", "conda", "singularity", "singularity_conda"):
                 self.register("config-" + profile.replace(",", "-"))
             for row in self.vectors["resource_cases"]:
                 if self.args.parser != "unset" or row["id"] in ("R02", "R03"):
@@ -327,7 +327,7 @@ class Driver:
         assert current[current.index('process {'):] == base[base.index('process {'):]
 
     def config_matrix(self):
-        for profile in ("standard", "docker", "conda", "singularity", "singularity_conda", "test", "test,docker", "docker,test"):
+        for profile in ("standard", "docker", "conda", "singularity", "singularity_conda"):
             case = "config-" + profile.replace(",", "-")
             path, output = self.run(case, ["config", self.repo, "-profile", profile, "-flat"])
             assert "params.max_cpus" in output and "process.resourceLimits" in output
@@ -619,7 +619,7 @@ class Driver:
             dump(path / "resolved-input-layers.json", dict(cli=values, yaml=yaml or {}, config=config or {}))
             (path / "overrides.config").write_text("\n".join("params.%s = %s" % (k, json.dumps(v)) for k,v in (config or {}).items()) + "\n")
         args = ["run", self.repo / "main.nf", "-preview", "-cache", "false", "-work-dir", "{CASE}/work",
-                "-profile", "test,docker", "-params-file", "{CASE}/inputs.yaml", "--outdir={CASE}/results"]
+                "-profile", "docker", "-params-file", "{CASE}/inputs.yaml", "--outdir={CASE}/results"]
         if legacy:
             args += ["-entry", "ANNOTATION_TRANSFER_ONLY"]
         args += cli_values(values)
@@ -816,7 +816,7 @@ class Driver:
             reorient_assembly=False, fix_reference_gff=False, fix_vendor_gff=False, liftoff_copies=False,
             merge_novel_only=True, max_cpus=1, max_memory="4 GB", max_time="1h", sample_name="fixture")
         path, output = self.run(case, ["run", self.repo / "main.nf", "-cache", "false", "-work-dir", "{CASE}/work",
-            "-profile", "test,docker", "--outdir={CASE}/results"] + cli_values(values),
+            "-profile", "docker", "--outdir={CASE}/results"] + cli_values(values),
             setup=setup, configs=[self.phase / case / "docker.config", self.phase / case / "trace-resources.config"])
         rows = self.actual_trace(path, [1,4294967296,3600000])
         names = [r["name"] for r in rows]
@@ -859,7 +859,7 @@ class Driver:
 
 
     def integration_resources(self):
-        for profile in ('docker', 'test,docker'):
+        for profile in ('docker',):
             case = 'config-' + profile.replace(',', '-')
             self.register(case)
             if not self.planning:

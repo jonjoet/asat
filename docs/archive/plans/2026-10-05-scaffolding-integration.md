@@ -4,8 +4,7 @@ Date: 2026-10-05. Status: proposed; independent Opus/high plan review, authorize
 plan commit and user summary approval precede a fresh implementation session.
 Planning changes only this document; no merge, product edits, commit or push.
 Requested planner/implementer: gpt-6-astra / high. Actual native model/effort:
-**unknown**; dispatch metadata is not native execution evidence. No substitution,
-extra-usage fallback, nested agents or agmsg. Work is serial under qbk-polly.
+**unknown**; dispatch metadata is not native execution evidence.
 This user-directed placement/naming revision starts from reviewed plan commit
 `d5a4cf77cdf4894ce788fe052ff57422826e29d6` (plan SHA256
 `e6cc7268b711df354544212639131a9de7ae5944f0da1c3c470af42cae518d1e`).
@@ -14,7 +13,7 @@ for retained Opus review and revised user summary approval.
 
 ## Authority and boundaries
 
-Worktree: `/home/qbk/qbk-code/cc_asat/.worktrees/qbk-polly/parser-v2/feature`.
+Worktree: `/path/to/cc_asat`.
 Branch: `claude/ecstatic-thompson-w5cfoh`; existing PR:
 <https://github.com/jonjoet/cc_asat/pull/4>.
 
@@ -27,7 +26,7 @@ Branch: `claude/ecstatic-thompson-w5cfoh`; existing PR:
 
 Read these with this plan in a fresh session:
 
-- `CLAUDE.md`, `/home/qbk/qbk-code/CLAUDE.md`, and the dispatch's host rules.
+- `CLAUDE.md` and the dispatch's host rules.
 - `docs/plans/2026-10-04-parser-v2-resources.md` and
   `docs/plans/2026-10-04-resource-contract.md` (contract SHA256
   `2a00165b10f57ba9812aac12debb47abb35c2c716b10d48858ad4b3c194ff398`).
@@ -38,14 +37,14 @@ Read these with this plan in a fresh session:
   and resume instructions. The prior parser plan's deferral of this integration
   is lifted by the present authorization; its resource/scientific contracts stand.
 - Original integration requirement record:
-  `/home/qbk/qbk-code/tmp/cc_asat/scaffolding-integration-20261005T173525Z/REQUIREMENTS.txt`.
+  `/path/to/evidence/scaffolding-integration-20261005T173525Z/REQUIREMENTS.txt`.
 - **Superseding user decisions**, read in full:
-  `/home/qbk/qbk-code/tmp/cc_asat/scaffolding-integration-20261005T173525Z/placement-plan-revision/REQUIREMENTS.txt`
+  `/path/to/evidence/scaffolding-integration-20261005T173525Z/placement-plan-revision/REQUIREMENTS.txt`
   (SHA256 `eaec4664a3af7aa8739fa5055659d6f2efd3712ac901351eeedd18dfd2633832`).
   These replace the old name-based placement rule and repeat-renaming/fixed-point
   requirement, including conflicting source plans and prior approval summaries.
 - Pinned source investigation and provenance:
-  `/home/qbk/qbk-code/tmp/cc_gcev/ragtag-placement-investigation-20261005T193050Z/{REPORT.md,RUN.txt}`.
+  `/path/to/evidence/ragtag-placement-investigation-20261005T193050Z/{REPORT.md,RUN.txt}`.
   The report and saved sources are source evidence, not runtime acceptance.
   The contracts below are self-contained; no prior transcript is needed.
 
@@ -56,7 +55,7 @@ focused v1 compatibility, `--workflow full` (default),
 Preserve normalized Boolean options and capped 25/50/100% tiers, including single,
 unlabelled and one-CPU behavior. Do not change shared contract/vector bytes.
 
-Non-goals: GCEV edits, deferred quantity grammar (jonjoet/cc_gcev #16), shared
+Non-goals: GCEV edits, deferred quantity grammar (cc_gcev issue 16), shared
 skills (cx_helpers #1), optional-GFF implementation, annotation algorithms,
 new RagTag options/version, `-C`, splitting unplaced FASTA, meta-map/nf-core
 conversion, tool upgrades, broad input validation, CI changes, whole-repo audit.
@@ -180,7 +179,7 @@ commits should initially exist. Stop for unexplained product delta/source moveme
 In the assigned feature worktree, use the pinned source SHA:
 
 ```bash
-cd /home/qbk/qbk-code/cc_asat/.worktrees/qbk-polly/parser-v2/feature
+cd /path/to/cc_asat
 git status --short
 git log --oneline -6
 git merge-base HEAD 8f454f9abb667204f8360f09a0a4f4e8774ebd1b
@@ -257,10 +256,10 @@ immutable cache location from parent. Do not silently download another engine.
 
 ```bash
 set -euo pipefail
-repo=/home/qbk/qbk-code/cc_asat/.worktrees/qbk-polly/parser-v2/feature
-evidence=/home/qbk/qbk-code/tmp/cc_asat/scaffolding-build-$(date -u +%Y%m%dT%H%M%SZ)
+repo=/path/to/cc_asat
+evidence=/path/to/evidence/scaffolding-build-$(date -u +%Y%m%dT%H%M%SZ)
 export CC_GCEV_RUN_BASE="$evidence"  # retain runner variable; allow ASAT root too
-export CC_ASAT_NXF_DIST=/home/qbk/qbk-code/tmp/cc_gcev/parser-v2-build-20261005T013953Z/review-asat-3d56a45/static-26.04.6-v2/framework
+export CC_ASAT_NXF_DIST=/path/to/evidence/parser-v2-build-20261005T013953Z/review-asat-3d56a45/static-26.04.6-v2/framework
 test ! -e "$evidence"
 mkdir -p "$evidence"
 printf 'commit: %s   dirty: %s\nstarted: %s\npurpose: scaffolding integration acceptance\n' \
@@ -340,7 +339,7 @@ counts separately: these stdlib drivers have no pytest-collected test functions.
 |---|---|
 | `helpers.py` | Run both script self-tests and CLI assertions: default underscores/plasmid/accession, RagTag suffix, already-prefixed ID and successful `contig_7_RagTag_RagTag → S_contig_7_RagTag`; Roman/bacterial/custom pattern, source-order `S288C_R64_ChrI → S288C_ChrI`, no-match, quoted apostrophe/backslash and leading-hyphen `-(Chr[IVX]+)$` via equals-form argv; invalid syntax, zero/multiple groups (even no-match), unmatched/empty capture, duplicate/convergent IDs and aliased input/output. Failures nonzero with specific diagnostics and unchanged input/pre-existing output. Compare sequence/order/length exactly; no partial output or second-pass checks. AGP: multi-W+N, multi-W+U, placed single, multiple unplaced/order, all-placed, empty/comments, all-unplaced with header-only confidence, and both same-name placed/unplaced cases. Assert raw query-ID membership even for IDs ending `_RagTag`; malformed W/N/U/coordinates and fewer-than-five-field noncomment rows fail; other types ignored. Confidence: missing/zero-byte, wrong header/field count, duplicate/empty query, nonnumeric/nonfinite scores and query absent from W components fail before writing. Exact TSV bytes and unchanged AGP/confidence hashes. Fixtures and expected literals saved, not derived using production functions. |
 | `static` | `nextflow lint <repo>` under strict v2, no formatting, zero errors; preserve warnings. Explicit inventory of 18 production modules, both helper modules single-labelled; scan active code/tests for obsolete unplaced emits/input/NO_FILE (historical docs excluded). Source audit preserves resource closures/floor/options and no new thread overrides. |
-| `integration-resources` v2/v1 | Two config dumps (`docker`, `test,docker`); reuse existing canonical driver methods for R02 through CLI, R03 through YAML and L02 aliased-limit override, not the whole contract mode. Five tiers for each resource case, exact fixture triples; alias oversized requests clamp correctly. This is three resource startups per parser, plus configs/version, with no biological tasks. Preserve shared vector hash `32a1105d46420837bb1fbe148c9b4e5d095213f5d2a2856c43ba09448d83a8ab`. |
+| `integration-resources` v2/v1 | A `docker` config dump; reuse existing canonical driver methods for R02 through CLI, R03 through YAML and L02 aliased-limit override, not the whole contract mode. Five tiers for each resource case, exact fixture triples; alias oversized requests clamp correctly. This is three resource startups per parser, plus configs/version, with no biological tasks. Preserve shared vector hash `32a1105d46420837bb1fbe148c9b4e5d095213f5d2a2856c43ba09448d83a8ab`. |
 | `scaffolding-preview` v2/v1/unset | Five actual-entry previews: full default/no correction, full with reads+run_correct=true, full bacterial auto-reorientation, annotation-only without organism, invalid selector. Valid route inputs; require expected process membership, both full branches wire scaffold AGP/confidence to classifier alongside rename, annotation has none of those scaffolding processes, invalid selector rejects before submission. All zero tasks. Assert absence of the engine warning containing "The operator `first` is useless when applied to a value channel" in output/logs of full-route previews and both smoke runs. Supply custom pattern via YAML in one full case and CLI in another; explicit CLI `--reorient_assembly false` excludes DNAAPLER in the default full case. Retain exact selector error checks. Previews do not evaluate module script blocks or prove task pattern transport/provenance. |
 | `scaffolding-modules` | Four v2 cases using real modules: mixed AGP/confidence/FASTA at R02 (`1/512 MB/30min`), mixed with a quoted leading-hyphen pattern via **YAML** at R03 (`8/7 GB/12h`), all-placed/header-only TSV at R02, and real `SCAFFOLDING` with correction enabled at `1/4 GB/1h`. v1 repeats only the first case. First three call real rename/classify together; each must execute once, inherit single resources, publish exact TSV to both destinations and retain all FASTA records. R03 single expected `[1,2147483648,3600000]`; R02 `[1,536870912,1800000]`. Correction case uses the renamed query below, expects an exact header-only TSV in both publications, verifies mandatory same-task AGP/confidence and command observables below, and checks real correct/scaffold/rename/classifier completion with `-t 1`; no gap closing or FAI classifier argument. |
 | Pattern transport negatives, in `scaffolding-modules` v2 only | Four additional rename-only cases supply YAML `false`, `0`, `''` and `{}` at R02. Require nonzero exit with a named scaffold_rename_pattern type/empty diagnostic and no renamed/published FASTA. These are expected rejections, separate from successful task/resource counts. |
@@ -440,7 +439,7 @@ tool runs are investigation only, not merged-tree acceptance or planner executio
 ## Review, publication and handoff
 
 Planning evidence directory:
-`/home/qbk/qbk-code/tmp/cc_asat/scaffolding-integration-20261005T173525Z/planner/`.
+`/path/to/evidence/scaffolding-integration-20261005T173525Z/planner/`.
 It contains RUN.txt first, history/source investigation, disk/JAR observations,
 authority hashes, plan snapshot/hash, document checks and final status. Planning
 ran only source/document/static inspection; no Docker product tests or merge.
@@ -448,7 +447,7 @@ Revision evidence is in sibling `planner-revision-1/` (RUN.txt first, before/aft
 plan snapshots, targeted diff, hashes, dispositions and document-only checks).
 The narrow second revision uses sibling `planner-revision-2/` with the same records.
 This superseding user-directed revision uses
-`/home/qbk/qbk-code/tmp/cc_asat/scaffolding-integration-20261005T173525Z/placement-plan-revision/planner/`
+`/path/to/evidence/scaffolding-integration-20261005T173525Z/placement-plan-revision/planner/`
 with RUN.txt, before/after plan snapshots, exact diff/hash, reference/status and
 document checks. Its pinned RagTag source investigation is not runtime validation.
 The focused B4/N13–N17 fix is recorded in sibling `planner-fix-b4/`. It inspected
@@ -492,7 +491,6 @@ scientific behavior is implied by “all intended features.”
 After green gates and final independent review, the designated feature owner may
 update **existing PR4** with combined behavior, evidence and limitations under the
 build/publication dispatch. No task PR. Commit messages state established actual
-model/effort honestly (unknown if unavailable) and end with a blank line followed
-by `Co-authored-by: omnigent <noreply@omnigent.ai>`. Later user real-world tests decide
+model/effort honestly (unknown if unavailable). Later user real-world tests decide
 whether to merge; no main merge is authorized here. Stop this phase with the
 uncommitted plan, plan SHA256, exact refs/status/evidence paths and limitations.

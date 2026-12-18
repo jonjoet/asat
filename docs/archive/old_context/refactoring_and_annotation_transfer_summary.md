@@ -75,7 +75,7 @@ QUAST is not part of the annotation transfer or comparison chain. It receives `c
 
 ### merge_annotations.py: AGP code removed
 
-The source script (`claude_context/novel_annotation_transfer.py`) included AGP parsing and coordinate remapping logic. This was stripped out entirely in `bin/merge_annotations.py` because both input GFFs are already in the same coordinate space (the final assembly) when they arrive from Liftoff.
+The source script (`novel_annotation_transfer.py`) included AGP parsing and coordinate remapping logic. This was stripped out entirely in `bin/merge_annotations.py` because both input GFFs are already in the same coordinate space (the final assembly) when they arrive from Liftoff.
 
 **Kept from original**:
 - `IntervalIndex` class

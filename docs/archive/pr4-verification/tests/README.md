@@ -1,5 +1,7 @@
 # Parser and resource acceptance
 
+Archived for [PR #4](../README.md). Commands refer to the original checkout layout.
+
 Run all checks inside Docker. The host runner only records provenance and launches
 containers; it never runs Nextflow, Python assertions, or scientific tools on the
 host. No package installation is needed on the host.
@@ -30,14 +32,12 @@ active repository workers before invoking those modes.
 
 ## Reproduction
 
-Choose a fresh absolute evidence path under `~/qbk-code/tmp/cc_gcev` or
-`~/qbk-code/tmp/cc_asat`. Preserve
-all attempts. The runner refuses existing phase paths and requires the exported
+Choose a fresh absolute evidence path under `/path/to/evidence`. Preserve all attempts. The runner refuses existing phase paths and requires the exported
 run base to match `--evidence` exactly.
 
 ```bash
 repo=$(git rev-parse --show-toplevel)
-evidence="$HOME/qbk-code/tmp/cc_gcev/cc_asat-parser-$(date -u +%Y%m%dT%H%M%SZ)"
+evidence="/path/to/evidence/cc_asat-parser-$(date -u +%Y%m%dT%H%M%SZ)"
 export CC_GCEV_RUN_BASE="$evidence"
 export CC_ASAT_NXF_DIST=/absolute/path/to/verified/framework
 mkdir "$evidence"
@@ -81,7 +81,7 @@ the harness, never sent as public pipeline parameters.
 
 - `static`: strict lint without formatting and a source audit of all 18 modules,
   labels, worker arguments and normalized Boolean consumers.
-- `contract`: eight config/profile combinations; R01–R13 through CLI/YAML;
+- `contract`: five profiles; R01–R13 through CLI/YAML;
   P01–P10; L01–L03; D01–D04; two helper batches on each of v1/v2.
   The genuinely unset parser has only R02/R03, P06, L01 and D01 plus configs.
   D03 is explicitly a memory-default fallback component test, using only the
@@ -159,7 +159,7 @@ command checks, not representative scientific datasets.
 
 ## Bounded scaffolding integration gates
 
-The approved [integration plan](../docs/plans/2026-10-05-scaffolding-integration.md)
+The approved [integration plan](../../plans/2026-10-05-scaffolding-integration.md)
 fixes the gate matrix. Helpers run in Python Docker with a 120-second bound.
 On 26.04.6 v2 run `static`, `integration-resources`, `scaffolding-preview`,
 `scaffolding-modules`, `docker-rename`, `scaffolding-smoke` and `annotation-smoke`.
@@ -184,7 +184,7 @@ bash "$repo/tests/parser_resources/run.sh" --repo "$repo" --evidence "$evidence"
 ```
 
 Inventory is written before execution. Counts exclude each mode's version call:
-`integration-resources` has two configs and R02 CLI/R03 YAML/L02 alias (11 actual
+`integration-resources` has the Docker config and R02 CLI/R03 YAML/L02 alias (11 actual
 resource tasks); previews have five zero-task entries; modules have four v2
 successful cases (10 actual tasks) and four separately counted expected YAML
 rejections, while v1 repeats just the mixed case (two tasks). Rename has one task.
